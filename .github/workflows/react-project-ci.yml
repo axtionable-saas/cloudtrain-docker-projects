@@ -12,7 +12,7 @@ env:
   ECR_REGISTRY: 485031388770.dkr.ecr.ap-south-1.amazonaws.com
 
 jobs:
-  build-and-push:
+  build-and-push-CI:
     name: Build and push Docker image
     runs-on: ubuntu-latest
 
@@ -38,9 +38,9 @@ jobs:
           docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
 
   deploy-app:
-    name: Deplpoying app on ECS Cluster
+    name: Deploying app on ECS Cluster
     runs-on: ubuntu-latest
-    needs: build-and-push
+    needs: build-and-push-CI
 
     steps:
       - name: Configure AWS Credentials
@@ -53,5 +53,5 @@ jobs:
       - name: Deploying to ECS Cluster
         run: |
           echo "Deploying Stage UAT"
-          aws ecs update-service --cluster remarkable-dog-rqelfv --service react-project-service-i1v6jzf6 --force-new-deployment
-          aws ecs wait services-stable --cluster remarkable-dog-rqelfv --service react-project-service-i1v6jzf6
+          aws ecs update-service --cluster react-project-cluster --service react-project-task-definition-service-ucsw0pd5 --force-new-deployment
+          aws ecs wait services-stable --cluster react-project-cluster --service react-project-task-definition-service-ucsw0pd5
